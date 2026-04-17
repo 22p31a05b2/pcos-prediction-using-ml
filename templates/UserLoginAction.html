@@ -1,0 +1,36 @@
+@app.route('/UserLoginAction', methods=['POST'])
+def UserLoginAction():
+    user = request.form['t1']
+    password = request.form['t2']
+
+    # ORIGINAL ADMIN LOGIN (unchanged)
+    if user == "admin" and password == "admin":
+        session['username'] = user
+        return render_template(
+            'UserScreen.html',
+            msg="<font size=3 color=blue>Welcome "+user+"</font>"
+
+        
+        )
+
+    # OPTIONAL DATABASE LOGIN (silent enhancement)
+    con = getDB()
+    cur = con.cursor()
+    cur.execute(
+        "SELECT * FROM users WHERE username=? AND password=?",
+        (user,password)
+    )
+    result = cur.fetchone()
+    con.close()
+
+    if result:
+        session['username'] = user
+        return render_template(
+            'UserScreen.html',
+            msg="<font size=3 color=blue>Welcome "+user+"</font>"
+        )
+
+    return render_template(
+        'UserLogin.html',
+        msg="<font size=3 color=red>Invalid login details</font>"
+    )

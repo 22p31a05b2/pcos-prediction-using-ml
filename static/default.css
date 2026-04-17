@@ -1,0 +1,136 @@
+/* ===== GLOBAL RESET ===== */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+/* ===== BODY BACKGROUND ===== */
+body{
+    background: url("images/back.jpg") no-repeat center center fixed;
+    background-size: cover;
+    min-height:100vh;
+}
+
+/* ===== OVERLAY ===== */
+.overlay{
+    min-height:100vh;
+    background: rgba(0,0,0,0.6);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:40px 20px;
+}
+
+/* ===== TOPBAR ===== */
+.topbar{
+    width:100%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 50px;
+    background: linear-gradient(to right, #1565c0, #1e88e5);
+    color:white;
+    font-size:18px;
+    font-weight:600;
+}
+
+.topbar a{
+    color:white;
+    text-decoration:none;
+    margin-left:25px;
+    font-size:16px;
+}
+
+.topbar a:hover{
+    text-decoration:underline;
+}
+
+/* ===== CARD BOX ===== */
+.card-box{
+    width:430px;
+    background:white;
+    padding:35px;
+    border-radius:12px;
+    box-shadow:0 15px 35px rgba(0,0,0,0.3);
+}
+
+/* ===== BIG CARD ===== */
+.big-card{
+    width:750px;
+    text-align:center;
+}
+
+/* ===== HEADINGS ===== */
+.card-box h2{
+    text-align:center;
+    margin-bottom:25px;
+    color:#1565c0;
+}
+
+/* ===== FORM STYLING ===== */
+.card-box label{
+    display:block;
+    margin-top:14px;
+    font-weight:600;
+}
+
+.card-box input,
+.card-box select{
+    width:100%;
+    padding:10px;
+    margin-top:6px;
+    border-radius:6px;
+    border:1px solid #ccc;
+    font-size:14px;
+}
+
+.card-box input:focus,
+.card-box select:focus{
+    outline:none;
+    border-color:#1e88e5;
+    box-shadow:0 0 5px rgba(30,136,229,0.4);
+}
+
+/* ===== BUTTONS ===== */
+.card-box input[type="submit"]{
+    margin-top:22px;
+    background: linear-gradient(to right, #1565c0, #1e88e5);
+    color:white;
+    border:none;
+    cursor:pointer;
+    font-size:16px;
+    font-weight:600;
+    padding:12px;
+    border-radius:6px;
+}
+
+.card-box input[type="submit"]:hover{
+    background: linear-gradient(to right, #0d47a1, #1565c0);
+}
+
+/* ===== PROGRESS BAR ===== */
+.progress{
+    width:100%;
+    background:#e3f2fd;
+    border-radius:6px;
+    margin-bottom:20px;
+}
+
+.progress-bar{
+    height:8px;
+    width:0%;
+    background:#1565c0;
+    border-radius:6px;
+}
+
+/* ===== LIST STYLE REMOVE ===== */
+ul{
+    list-style:none;
+    padding-left:0;
+}
+
+li{
+    margin-bottom:8px;
+}

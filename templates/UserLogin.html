@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>User Login</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='default.css') }}">
+</head>
+
+<body>
+
+<div class="topbar">
+    <div>PCOS Prediction System</div>
+    <div>
+        <a href="/">Home</a>
+        <a href="/UserRegister">Register</a>
+    </div>
+</div>
+
+<div class="overlay">
+
+<div class="card-box">
+
+<h2>User Login</h2>
+
+<div style="text-align:center; margin-bottom:15px; font-weight:600;">
+
+    {{ msg|safe }}
+</div>
+
+<form method="post" action="/UserLoginAction">
+
+<label>Username</label>
+<input type="text" name="t1" required>
+
+<label>Password</label>
+<input type="password" name="t2" required>
+
+<input type="submit" value="Login">
+
+</form>
+
+</div>
+</div>
+
+</body>
+</html>

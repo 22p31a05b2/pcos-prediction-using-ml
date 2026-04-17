@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>User Registration</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='default.css') }}">
+</head>
+
+<body>
+
+<div class="topbar">
+    <div>PCOS Prediction System</div>
+    <div>
+        <a href="/">Home</a>
+        <a href="/UserLogin">Login</a>
+    </div>
+</div>
+
+<div class="overlay">
+
+<div class="card-box">
+
+<h2>User Registration</h2>
+
+<div style="text-align:center; margin-bottom:15px; font-weight:600;">
+
+    {{ msg|safe }}
+</div>
+
+<form method="post" action="/UserRegisterAction" onsubmit="return validate(this);">
+
+<label>Username</label>
+<input type="text" name="t1" required>
+
+<label>Email</label>
+<input type="email" name="t2" required>
+
+<label>Password</label>
+<input type="password" name="t3" required>
+
+<label>Confirm Password</label>
+<input type="password" name="t4" required>
+
+<input type="submit" value="Register">
+
+</form>
+
+</div>
+</div>
+
+<script>
+function validate(formObj){
+    if(formObj.t3.value !== formObj.t4.value){
+        alert("Passwords do not match");
+        return false;
+    }
+    return true;
+}
+</script>
+
+</body>
+</html>

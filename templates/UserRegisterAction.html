@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>User Registration</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='default.css') }}">
+
+<style>
+body{
+    margin:0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: url("{{ url_for('static', filename='images/back.jpg') }}") no-repeat center center fixed;
+    background-size: cover;
+}
+
+.overlay{
+    min-height: calc(100vh - 120px);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.register-box{
+    width:360px;
+    background:#fff;
+    padding:30px;
+    border-radius:10px;
+}
+
+.register-box h2{
+    text-align:center;
+    margin-bottom:20px;
+    color:#2c3e50;
+}
+
+.register-box label{
+    display:block;
+    font-weight:bold;
+    margin-bottom:5px;
+}
+
+.register-box input{
+    width:100%;
+    padding:10px;
+    margin-bottom:15px;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+
+.register-box input[type="submit"]{
+    background:#28a745;
+    color:white;
+    border:none;
+    font-size:16px;
+    cursor:pointer;
+}
+
+.register-box input[type="submit"]:hover{
+    background:#1e7e34;
+}
+
+.message{
+    text-align:center;
+    color:red;
+    margin-bottom:10px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER (same style as other pages) -->
+<div id="header">
+    <div id="logo">
+        <h2>
+            <center>
+                <br/>
+                <font size="4" color="white">
+                    Predicting Polycystic Ovary Syndrome (PCOS) Using ML Techniques
+                </font>
+            </center>
+        </h2>
+    </div>
+
+    <div id="menu">
+        <ul id="main">
+            <li>
+
+                <a href="/"><font size="4" color="white">Home</font></a>
+
+            </li>
+            <li>
+                <a href="/UserLogin"><font size="4" color="white">User Login</font></a>
+            </li>
+        </ul>
+    </div>
+</div>
+
+<!-- REGISTER FORM -->
+<div class="overlay">
+
+<form name="f1" method="post" action="/UserRegisterAction">
+
+<div class="register-box">
+
+    <h2>User Registration</h2>
+
+    <div class="message">{{ msg|safe }}</div>
+
+    <label>Username</label>
+    <input type="text" name="t1" required>
+
+    <label>Email</label>
+    <input type="email" name="t2" required>
+
+    <label>Password</label>
+    <input type="password" name="t3" required>
+
+    <input type="submit" value="Register">
+
+</div>
+
+</form>
+
+</div>
+
+</body>
+</html>

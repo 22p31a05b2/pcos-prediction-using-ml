@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>User Dashboard</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='default.css') }}">
+</head>
+
+<body>
+
+<div class="topbar">
+    <div>Welcome {{ session['username'] }}</div>
+    <div>
+        <a href="/Logout">Logout</a>
+    </div>
+</div>
+
+<div class="overlay">
+
+<div class="card-box big-card">
+
+<h2>PCOS Prediction System</h2>
+
+<img src="{{ url_for('static', filename='images/tra.jpg') }}"
+     style="width:350px; margin-top:20px; border-radius:10px;">
+
+<br><br>
+
+<a href="/Predict" style="font-size:22px; text-decoration:none; color:#1565c0; font-weight:600;">
+
+    Click Here for PCOS Prediction
+</a>
+
+<br><br>
+
+{{ msg|safe }}
+
+</div>
+
+</div>
+
+</body>
+</html>

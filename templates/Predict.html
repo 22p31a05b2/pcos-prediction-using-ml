@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>PCOS Prediction</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='default.css') }}">
+</head>
+
+<body>
+
+<div class="topbar">
+    <div>PCOS Prediction System</div>
+    <div>
+        <a href="/UserScreen">Dashboard</a>
+        <a href="/Logout">Logout</a>
+    </div>
+</div>
+
+<div class="overlay">
+<div class="card-box">
+
+<h2>PCOS Prediction Form</h2>
+<p style="font-size:14px;color:gray;">
+Please enter values within the suggested clinical ranges.
+</p>
+
+<form action="/PredictAction" method="post">
+
+<!-- BASIC DETAILS -->
+<label>Age (yrs) <small>(Range: 20 – 48 | Avg: 31)</small></label>
+<input type="number" name="Age (yrs)" min="20" max="48"
+placeholder="e.g. 30" required>
+
+<label>BMI <small>(Range: 12 – 40 | Avg: 24)</small></label>
+<input type="number" step="0.01" name="BMI"
+min="11.9" max="40.5"
+placeholder="e.g. 23.5" required>
+
+<!-- MENSTRUAL -->
+<label>Cycle Type <small>(2 = Regular, 4 = Irregular)</small></label>
+<select name="Cycle(R/I)" required>
+<option value="">Select</option>
+<option value="2">Regular (2)</option>
+<option value="4">Irregular (4)</option>
+</select>
+
+<!-- HORMONES -->
+<label>FSH (mIU/mL) <small>(Range: 0.21 – 5052 | Avg: 12.9)</small></label>
+<input type="number" step="0.01" name="FSH(mIU/mL)"
+min="0.21" max="5052"
+placeholder="e.g. 6.5" required>
+
+<label>LH (mIU/mL) <small>(Range: 0.02 – 2018 | Avg: 9.8)</small></label>
+<input type="number" step="0.01" name="LH(mIU/mL)"
+min="0.02" max="2018"
+placeholder="e.g. 5.2" required>
+
+<label>AMH (ng/mL) <small>(Range: 0.1 – 66 | Avg: 6.0)</small></label>
+<input type="number" step="0.01" name="AMH(ng/mL)"
+min="0.1" max="66"
+placeholder="e.g. 4.5" required>
+
+<!-- SYMPTOMS -->
+<label>Weight Gain <small>(0 = No, 1 = Yes)</small></label>
+<select name="Weight gain(Y/N)" required>
+<option value="">Select</option>
+<option value="0">No</option>
+<option value="1">Yes</option>
+</select>
+
+<label>Hair Growth <small>(0 = No, 1 = Yes)</small></label>
+<select name="hair growth(Y/N)" required>
+<option value="">Select</option>
+<option value="0">No</option>
+<option value="1">Yes</option>
+</select>
+
+<label>Skin Darkening <small>(0 = No, 1 = Yes)</small></label>
+<select name="Skin darkening (Y/N)" required>
+<option value="">Select</option>
+<option value="0">No</option>
+<option value="1">Yes</option>
+</select>
+
+<label>Hair Loss <small>(0 = No, 1 = Yes)</small></label>
+<select name="Hair loss(Y/N)" required>
+<option value="">Select</option>
+<option value="0">No</option>
+<option value="1">Yes</option>
+</select>
+
+<label>Pimples <small>(0 = No, 1 = Yes)</small></label>
+<select name="Pimples(Y/N)" required>
+<option value="">Select</option>
+<option value="0">No</option>
+<option value="1">Yes</option>
+</select>
+
+<label>Fast Food <small>(0 = No, 1 = Yes)</small></label>
+<select name="Fast food (Y/N)" required>
+<option value="">Select</option>
+<option value="0">No</option>
+<option value="1">Yes</option>
+</select>
+
+<!-- ULTRASOUND -->
+<label>Follicle No. (L) <small>(Range: 0 – 22 | Avg: 6)</small></label>
+<input type="number" name="Follicle No. (L)"
+min="0" max="22"
+placeholder="e.g. 5" required>
+
+<label>Follicle No. (R) <small>(Range: 0 – 20 | Avg: 6)</small></label>
+<input type="number" name="Follicle No. (R)"
+min="0" max="20"
+placeholder="e.g. 7" required>
+
+<label>Endometrium (mm) <small>(Range: 0 – 18.7 | Avg: 8.6)</small></label>
+<input type="number" step="0.01" name="Endometrium (mm)"
+min="0" max="18.7"
+placeholder="e.g. 8.5" required>
+
+<br><br>
+<input type="submit" value="Predict PCOS">
+
+</form>
+
+</div>
+</div>
+
+</body>
+</html>
